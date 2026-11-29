@@ -26,11 +26,14 @@ POSTGRES_USER=os.getenv("POSTGRES_USER")
 POSTGRES_DB=os.getenv("POSTGRES_DB")
 POSTGRES_PASSWORD=os.getenv("POSTGRES_PASSWORD")
 POSTGRES_PORT=os.getenv("POSTGRES_PORT")
-POSTGRES_HOST=os.getenv("POSTGRES_HOST")
+POSTGRES_HOST=os.getenv("POSTGRES_HOST", "localhost")
 
 #----------------- Connexion à la base de données -----------------#
 # Définition de l' URL 
-URL: str = f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
+URL: str = (
+    f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+    f"@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
+)
 
 # Créer le engine de SQLAlchimy
 engine = create_engine(URL)
