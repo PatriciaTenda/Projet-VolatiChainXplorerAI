@@ -13,6 +13,7 @@ RUN python -m pip install --upgrade pip setuptools wheel \
        -r requirements-api-docker.txt
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 

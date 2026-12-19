@@ -1,0 +1,4 @@
+vulnerabilities:
+  - id: CVE-2025-47273
+    statement: False positive from pip bundled SBOM; setuptools 84.2.1 is installed.
+    expired_at: 2027-03-31
